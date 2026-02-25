@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONO — Digital Stopclock</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">Chrono</div>
+      <div class="tagline">Precision Digital Stopclock</div>
+    </header>
+
+    <!-- Main Clock Card -->
+    <div class="clock-card">
+
+      <!-- Status indicator -->
+      <div class="status-pill" id="statusPill">
+        <span class="dot status-dot" id="statusDot"></span>
+        <span id="statusText">READY</span>
+      </div>
+
+      <!-- Time display -->
+      <div class="time-display">
+        <div class="time-main" id="timeMain">00:00:00</div>
+        <div class="time-ms" id="timeMs">.00</div>
+      </div>
+
+      <!-- Progress ring (sweeps every 60 seconds) -->
+      <div class="progress-wrap">
+        <svg class="progress-svg" viewBox="0 0 120 120">
+          <circle class="progress-bg" cx="60" cy="60" r="54"/>
+          <circle class="progress-bar" id="progressBar" cx="60" cy="60" r="54"/>
+        </svg>
+        <div class="progress-center">
+          <span class="progress-count" id="lapCount">0</span>
+          <span class="progress-label">Laps</span>
+        </div>
+      </div>
+
+      <!-- Control buttons -->
+      <div class="controls">
+        <button class="btn btn-secondary" id="lapBtn" disabled>Lap</button>
+        <button class="btn btn-primary" id="mainBtn">Start</button>
+        <button class="btn btn-secondary" id="resetBtn" disabled>Reset</button>
+      </div>
+
+    </div><!-- /.clock-card -->
+
+    <!-- Lap Times Section -->
+    <div class="laps-section" id="lapsSection">
+      <div class="laps-header">
+        <span class="laps-title">Lap Times</span>
+        <span class="laps-count" id="lapsCountLabel">—</span>
+      </div>
+      <div class="laps-list" id="lapsList">
+        <div class="laps-empty" id="emptyLaps">
+          No laps recorded yet.<br>Hit LAP while running.
+        </div>
+      </div>
+    </div>
+
+    <footer>CHRONO &nbsp;·&nbsp; Built with precision</footer>
+
+  </div><!-- /.wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>

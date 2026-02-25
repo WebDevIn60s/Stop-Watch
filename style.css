@@ -1,0 +1,478 @@
+/* ============================================================
+   CHRONO — Digital Stopclock
+   style.css
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   CSS Custom Properties (Design Tokens)
+   ---------------------------------------------------------- */
+:root {
+  --bg:      #080a0f;
+  --surface: #0d1117;
+  --card:    #111827;
+  --border:  rgba(255, 255, 255, 0.06);
+  --accent:  #00f5c4;
+  --accent2: #7c3aed;
+  --accent3: #f59e0b;
+  --text:    #f0f4ff;
+  --muted:   #4b5563;
+  --glow:    0 0 40px rgba(0, 245, 196, 0.15);
+}
+
+/* ----------------------------------------------------------
+   Reset & Base
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ----------------------------------------------------------
+   Background — Subtle Grid Overlay
+   ---------------------------------------------------------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 245, 196, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 196, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ----------------------------------------------------------
+   Ambient Blobs
+   ---------------------------------------------------------- */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent);
+  top: -150px;
+  left: -150px;
+}
+
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--accent2);
+  bottom: -100px;
+  right: -100px;
+}
+
+/* ----------------------------------------------------------
+   Layout Wrapper
+   ---------------------------------------------------------- */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ----------------------------------------------------------
+   Header
+   ---------------------------------------------------------- */
+header {
+  text-align: center;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: 0.3em;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ----------------------------------------------------------
+   Clock Card
+   ---------------------------------------------------------- */
+.clock-card {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--glow), 0 24px 48px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top gradient accent bar */
+.clock-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+}
+
+/* ----------------------------------------------------------
+   Status Pill
+   ---------------------------------------------------------- */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: all 0.3s ease;
+}
+
+.status-pill.running {
+  color: var(--accent);
+  border-color: rgba(0, 245, 196, 0.3);
+}
+
+.status-pill.running .dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 1s infinite;
+}
+
+.status-dot,
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1;   transform: scale(1);   }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ----------------------------------------------------------
+   Time Display
+   ---------------------------------------------------------- */
+.time-display {
+  text-align: center;
+}
+
+.time-main {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(3.5rem, 14vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+  text-shadow: 0 0 60px rgba(0, 245, 196, 0.2);
+  transition: color 0.3s ease;
+}
+
+.time-main.running {
+  color: var(--accent);
+}
+
+.time-ms {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(1.5rem, 5vw, 2.8rem);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+.time-main.running + .time-ms {
+  color: rgba(0, 245, 196, 0.5);
+}
+
+/* ----------------------------------------------------------
+   Progress Ring
+   ---------------------------------------------------------- */
+.progress-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.progress-svg {
+  transform: rotate(-90deg);
+  width: 120px;
+  height: 120px;
+}
+
+.progress-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 4;
+}
+
+.progress-bar {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 339;
+  stroke-dashoffset: 339;
+  transition: stroke-dashoffset 0.1s linear;
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.progress-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.progress-count {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--text);
+  line-height: 1;
+}
+
+/* ----------------------------------------------------------
+   Control Buttons
+   ---------------------------------------------------------- */
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 16px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Primary — Start/Pause */
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+  font-size: 0.9rem;
+  padding: 16px 40px;
+  box-shadow: 0 0 24px rgba(0, 245, 196, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 40px rgba(0, 245, 196, 0.7);
+  transform: translateY(-2px);
+}
+
+/* Amber colour when timer is running (shows "Pause") */
+.btn-primary.pause-mode {
+  background: var(--accent3);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.4);
+}
+
+.btn-primary.pause-mode:hover {
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.7);
+}
+
+/* Secondary — Lap / Reset */
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  font-size: 0.75rem;
+  padding: 14px 22px;
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ----------------------------------------------------------
+   Lap Times Section
+   ---------------------------------------------------------- */
+.laps-section {
+  width: 100%;
+}
+
+.laps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.laps-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.laps-count {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.9rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.laps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.laps-list::-webkit-scrollbar       { width: 3px; }
+.laps-list::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 99px; }
+
+/* Individual lap row */
+.lap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  animation: lapIn 0.3s ease;
+  transition: background 0.2s;
+}
+
+.lap-item:hover { background: rgba(255, 255, 255, 0.04); }
+
+/* Highlighted lap rows */
+.lap-item.fastest { border-color: rgba(0, 245, 196, 0.4); background: rgba(0, 245, 196, 0.04); }
+.lap-item.slowest { border-color: rgba(239, 68, 68, 0.3);  background: rgba(239, 68, 68, 0.03); }
+
+@keyframes lapIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.lap-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  min-width: 40px;
+}
+
+.lap-time {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--text);
+  flex: 1;
+  text-align: center;
+}
+
+.lap-badge {
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 99px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.lap-badge.fast   { background: rgba(0, 245, 196, 0.15); color: var(--accent); }
+.lap-badge.slow   { background: rgba(239, 68, 68, 0.15);  color: #ef4444;       }
+.lap-badge.normal { background: transparent;               color: transparent;   }
+
+/* Empty state placeholder */
+.laps-empty {
+  text-align: center;
+  padding: 32px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* ----------------------------------------------------------
+   Footer
+   ---------------------------------------------------------- */
+footer {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------
+   Responsive — Mobile
+   ---------------------------------------------------------- */
+@media (max-width: 480px) {
+  .clock-card { padding: 28px 16px 24px; }
+  .controls   { flex-wrap: wrap; justify-content: center; }
+  .btn-primary { padding: 14px 32px; }
+}
