@@ -3,6 +3,13 @@
 A sleek, modern, fully responsive digital stopclock built with **vanilla HTML, CSS, and JavaScript** — split cleanly into three separate files. No frameworks, no build tools, no dependencies.
 
 ---
+## 🚀 Project Preview
+
+<p align="center">
+  <img src="Stop watch.png" width="410"/>
+</p>
+
+----
 
 ## 📁 Project Structure
 
@@ -205,12 +212,6 @@ This means pausing, resuming, or browser throttling will **never cause drift** �
 | Safari 14+ | ✅ Full |
 | Edge 88+ | ✅ Full |
 | Mobile (iOS/Android) | ✅ Responsive |
-
----
-
-## 📄 License
-
-MIT — free to use, modify, and distribute.
 
 ---
 
